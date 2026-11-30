@@ -1,9 +1,8 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ksenia Fedorova</title>
 
 <style>
@@ -25,7 +24,6 @@ canvas {
   z-index: 0;
   pointer-events: none;
 }
-
 main {
   position: relative;
   z-index: 10;
@@ -34,7 +32,6 @@ main {
   padding: 120px 40px;
   box-sizing: border-box;
 }
-
 h1 {
   font-size: 38px;
   font-weight: normal;
@@ -100,8 +97,8 @@ h1 {
 .dropdown a:hover {
   opacity: 1;
 }
+ @media (max-width: 768px) {
 
-@media (max-width: 768px) {
   main {
     position: relative;
     top: auto;
@@ -110,9 +107,9 @@ h1 {
     padding: 120px 20px;
   }
 
-  html, body {
-    overflow: auto;
-  }
+   html, body {
+  overflow: auto;
+}
 
   h1 {
     font-size: 28px;
@@ -209,11 +206,10 @@ window.addEventListener('mousemove', (e) => {
     Math.abs(e.movementY);
 
   targetVolume = Math.min(speed / 50, 0.8);
-
-  if (audio.paused && targetVolume > 0.02) {
-    audio.currentTime = 0;
-    audio.play();
-  }
+if (audio.paused && targetVolume > 0.02) {
+  audio.currentTime = 0;
+  audio.play();
+}
 });
 
 function updateAudio() {
@@ -230,12 +226,10 @@ function updateAudio() {
 }
 
 updateAudio();
-
 /* mouse + memory */
 const mouse = new THREE.Vector2(0.5, 0.5);
 const prevMouse = new THREE.Vector2(0.5, 0.5);
 let mouseSpeed = 0;
-
 window.addEventListener('mousemove', (e) => {
 
   const newX = e.clientX / window.innerWidth;
@@ -245,9 +239,7 @@ window.addEventListener('mousemove', (e) => {
     newX - mouse.x,
     newY - mouse.y
   );
-
-  targetVolume = Math.min(mouseSpeed * 20, 0.8);
-
+targetVolume = Math.min(mouseSpeed * 20, 0.8);
   mouse.x = newX;
   mouse.y = newY;
 });
@@ -257,11 +249,12 @@ const geometry = new THREE.PlaneGeometry(2, 2);
 const material = new THREE.ShaderMaterial({
 
   uniforms: {
-    uTexture: { value: texture },
-    uMouse: { value: mouse },
-    uPrevMouse: { value: prevMouse },
-    uTime: { value: 0 },
-  },
+  uTexture: { value: texture },
+  uMouse: { value: mouse },
+  uPrevMouse: { value: prevMouse },
+  uTime: { value: 0 },
+
+},
 
   vertexShader: `
     varying vec2 vUv;
@@ -282,6 +275,8 @@ const material = new THREE.ShaderMaterial({
     void main() {
 
       vec2 uv = vUv;
+
+
 
       float d = distance(uv, uMouse);
       float dp = distance(uv, uPrevMouse);
@@ -332,6 +327,7 @@ function onResize() {
 
   renderer.setSize(w, h);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
 }
 
 window.addEventListener('resize', onResize);
