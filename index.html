@@ -57,44 +57,25 @@ h1 {
   pointer-events: auto;
 }
 
-.stay {
-  display: inline-block;
-  cursor: pointer;
-  font-size: 13px;
-  letter-spacing: 3px;
-  opacity: 0.75;
-  transition: 0.3s;
-}
-
-.stay:hover {
-  opacity: 1;
-  transform: translateY(-2px);
-}
-
-.dropdown {
+.navigation {
   margin-top: 24px;
-  opacity: 0;
-  max-height: 0;
-  overflow: hidden;
-  transition: 0.7s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
 }
 
-.dropdown.open {
-  opacity: 1;
-  max-height: 400px;
-}
-
-.dropdown a {
+.navigation a {
   display: block;
-  margin: 14px 0;
   color: #f2f2f2;
   text-decoration: none;
   font-size: 15px;
   letter-spacing: 2px;
   opacity: 0.82;
+  transition: opacity 0.3s ease;
 }
 
-.dropdown a:hover {
+.navigation a:hover {
   opacity: 1;
 }
  @media (max-width: 768px) {
@@ -150,14 +131,13 @@ if (window.innerWidth <= 768) {
   </div>
 
   <div class="menu">
-    <div class="stay" onclick="toggleMenu()">STAY SOUND +</div>
-
-    <div class="dropdown" id="dropdown">
+    <nav class="navigation">
       <a href="theatre.html">THEATRE TRACE</a>
       <a href="film.html">FILM TRACE</a>
       <a href="solo.html">SOLO PRACTICE</a>
+      <a href="stay_sound.html">STAY SOUND</a>
       <a href="fragments.html">FRAGMENTS</a>
-    </div>
+    </nav>
   </div>
 </main>
 
@@ -335,11 +315,6 @@ onResize();
 
 </script>
 
-<script>
-function toggleMenu() {
-  document.getElementById('dropdown').classList.toggle('open');
-}
-</script>
 
 </body>
 </html>
