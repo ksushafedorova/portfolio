@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stay Sound — Ksenia Fedorova</title>
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: #0b0b0b;
+  font-family: Arial, sans-serif;
+  color: #f2f2f2;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0,0,0,0.12),
+    rgba(0,0,0,0.35)
+  );
+  pointer-events: none;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 120px 40px;
+  text-align: center;
+}
+
+h1 {
+  margin: 0 0 30px;
+  font-size: 38px;
+  font-weight: normal;
+}
+
+.navBack {
+  color: rgba(255,255,255,0.7);
+  font-size: 18px;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.navBack:hover {
+  color: rgba(255,255,255,1);
+}
+
+@media (max-width: 768px) {
+  main {
+    padding: 100px 20px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+}
+</style>
+</head>
+<body>
+<div class="overlay"></div>
+<main>
+  <h1>Stay Sound</h1>
+  <a class="navBack" href="index.html" aria-label="Back to home">←</a>
+</main>
+</body>
+</html>
